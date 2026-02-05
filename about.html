@@ -2,167 +2,269 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="styles.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Therapist Wamwene</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Therapist Wamwene</title>
 
-    <!-- Tailwind CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <style>
-        body {
-            background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        .skill-card {
-            background-color: rgba(59, 130, 246, 0.85);
-            color: white;
-            padding: 1rem;
-            border-radius: 0.75rem;
-            text-align: center;
-            font-weight: 600;
-        }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-image: url("images/placeholder3.jpg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #1f2933;
+    }
 
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
+    /* Readability over image */
+    h1, h2, h3, p, li, a {
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    }
 
-        .fade-in.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+    /* NAV */
+    nav {
+      padding: 30px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.6rem;
+      line-height: 1;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1f2933;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 120px 60px;
+    }
+
+    section {
+      margin-bottom: 90px;
+    }
+
+    h2 {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .profile-img {
+  width: 320px;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 18px;
+  margin: auto;
+  border: 3px solid rgba(0, 0, 0, 0.35);
+}
+
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 25px;
+    }
+
+    /* CLEAN LISTS (no boxes) */
+    .clean-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      font-size: 1.05rem;
+    }
+
+    ul {
+      padding-left: 20px;
+      line-height: 1.8;
+    }
+
+    .cta {
+      text-align: center;
+    }
+
+    .cta a {
+      display: inline-block;
+      padding: 14px 36px;
+      background: #1f2933;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      font-size: 0.85rem;
+    }
+
+    /* FADE-IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .brand-name {
+        font-size: 3rem;
+      }
+
+      main {
+        padding: 100px 30px;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
-<body class="min-h-screen flex flex-col">
+<body>
 
-    <nav class="bg-transparent text-white p-4 sticky top-0 z-50">
-    <div class="container mx-auto flex justify-between items-center">
-        <h1 class="text-lg font-bold">Therapist Wamwene</h1>
-        <ul class="flex space-x-4">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html" class="font-semibold underline">About</a></li>
-            <li><a href="service.html">Services</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </div>
-</nav>
+  <!-- NAV -->
+  <nav class="fade-in">
+    <h1 class="brand-name">Therapist Wamwene</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html"><strong>About</strong></a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
 
-    <!-- MAIN CONTENT -->
-    <main class="flex-grow flex justify-center py-20 px-4">
+  <main>
 
-        <section class="bg-white bg-opacity-70 backdrop-blur-md rounded-2xl p-10 max-w-6xl w-full fade-in">
+    <section class="fade-in">
+      <h2>About Me</h2>
 
-            <h2 class="text-4xl font-bold mb-10 text-center">About Me</h2>
+      <div class="two-col">
+        <img src="images/placeholder.jpg.jpeg" alt="Therapist Wamwene" class="profile-img">
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div>
+          <p style="margin-bottom: 20px;">
+            I’m <strong>Therapist Wamwene</strong>, a professional counselling psychologist
+            dedicated to supporting individuals, couples, and families through emotional,
+            psychological, and life challenges.
+          </p>
 
-                <!-- PROFILE IMAGE -->
-                <div class="flex justify-center">
-                    <img src="photos/profile.jpg"
-                         alt="Therapist Wamwene"
-                         class="w-64 h-64 object-cover rounded-full shadow-lg border-4 border-blue-500">
-                </div>
+          <p>
+            My approach is compassionate, client-centered, and evidence-based, providing
+            a safe and confidential space where healing, growth, and self-discovery can occur.
+          </p>
+        </div>
+      </div>
+    </section>
 
-                <!-- INTRO -->
-                <div>
-                    <p class="text-lg mb-4">
-                        I’m <strong>Therapist Wamwene</strong>, a professional counselling psychologist
-                        dedicated to supporting individuals, couples, and families through emotional,
-                        psychological, and life challenges.
-                    </p>
+    <section class="fade-in">
+      <h3 class="section-title">What I Do</h3>
+      <div class="clean-grid">
+        <div>🧠 Individual Counseling</div>
+        <div>💑 Couples & Marriage Therapy</div>
+        <div>👨‍👩‍👧 Family Therapy</div>
+        <div>🌱 Personal Growth & Self-Awareness</div>
+      </div>
+    </section>
 
-                    <p class="text-lg">
-                        My approach is compassionate, client-centered, and evidence-based, providing
-                        a safe and confidential space where healing, growth, and self-discovery can occur.
-                    </p>
-                </div>
-            </div>
+    <section class="fade-in">
+      <h3 class="section-title">Areas of Specialization</h3>
+      <div class="clean-grid">
+        <div>Anxiety & Stress Management</div>
+        <div>Depression & Mood Disorders</div>
+        <div>Trauma & Emotional Healing</div>
+        <div>Relationship Challenges</div>
+        <div>Grief & Loss</div>
+        <div>Self-Esteem & Confidence</div>
+      </div>
+    </section>
 
-            <!-- WHAT I DO -->
-            <div class="mt-14 fade-in">
-                <h3 class="text-2xl font-semibold mb-4">What I Do</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="p-4 rounded-lg bg-blue-500 bg-opacity-80 text-white">🧠 Individual Counseling</div>
-                    <div class="p-4 rounded-lg bg-blue-500 bg-opacity-80 text-white">💑 Couples & Marriage Therapy</div>
-                    <div class="p-4 rounded-lg bg-blue-500 bg-opacity-80 text-white">👨‍👩‍👧 Family Therapy</div>
-                    <div class="p-4 rounded-lg bg-blue-500 bg-opacity-80 text-white">🌱 Personal Growth & Self-Awareness</div>
-                </div>
-            </div>
+    <section class="fade-in">
+      <h3 class="section-title">Professional Approach</h3>
+      <p>
+        I integrate therapeutic approaches such as Cognitive Behavioral Therapy (CBT),
+        Solution-Focused Therapy, and Person-Centered Counseling to meet each client’s
+        unique needs.
+      </p>
+    </section>
 
-            <!-- AREAS OF SPECIALIZATION -->
-            <div class="mt-14 fade-in">
-                <h3 class="text-2xl font-semibold mb-4">Areas of Specialization</h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                    <div class="skill-card">Anxiety & Stress Management</div>
-                    <div class="skill-card">Depression & Mood Disorders</div>
-                    <div class="skill-card">Trauma & Emotional Healing</div>
-                    <div class="skill-card">Relationship Challenges</div>
-                    <div class="skill-card">Grief & Loss</div>
-                    <div class="skill-card">Self-Esteem & Confidence</div>
-                </div>
-            </div>
+    <section class="fade-in">
+      <h3 class="section-title">Why Work With Me</h3>
+      <ul>
+        <li>Confidential, safe, and non-judgmental environment</li>
+        <li>Evidence-based therapeutic techniques</li>
+        <li>Empathetic and client-centered care</li>
+        <li>Commitment to emotional well-being and growth</li>
+      </ul>
+    </section>
 
-            <!-- EXPERIENCE -->
-            <div class="mt-14 fade-in">
-                <h3 class="text-2xl font-semibold mb-4">Professional Approach</h3>
-                <p class="text-lg">
-                    I integrate therapeutic approaches such as Cognitive Behavioral Therapy (CBT),
-                    Solution-Focused Therapy, and Person-Centered Counseling to meet each client’s
-                    unique needs. My goal is to empower clients with tools to navigate life more
-                    confidently and healthily.
-                </p>
-            </div>
+    <section class="cta fade-in">
+      <p style="margin-bottom: 20px;">Ready to begin your healing journey?</p>
+      <a href="contact.html">Book a Session</a>
+    </section>
 
-            <!-- WHY CHOOSE ME -->
-            <div class="mt-14 fade-in">
-                <h3 class="text-2xl font-semibold mb-4">Why Work With Me</h3>
-                <ul class="list-disc list-inside space-y-2 text-lg">
-                    <li>Confidential, safe, and non-judgmental environment</li>
-                    <li>Evidence-based therapeutic techniques</li>
-                    <li>Empathetic and client-centered care</li>
-                    <li>Commitment to emotional well-being and growth</li>
-                </ul>
-            </div>
+  </main>
 
-            <!-- CTA -->
-            <div class="mt-14 text-center fade-in">
-                <p class="text-lg mb-4">Ready to begin your healing journey?</p>
-                <a href="contact.html"
-                   class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold transition">
-                    Book a Session
-                </a>
-            </div>
+  <footer class="fade-in">
+    &copy; 2026 Therapist Wamwene. All rights reserved.
+  </footer>
 
-        </section>
+  <script>
+    const faders = document.querySelectorAll('.fade-in');
 
-    </main>
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
 
-    <!-- FOOTER -->
-    <footer class="bg-blue-500 bg-opacity-80 backdrop-blur-md text-white text-center py-4">
-        <p>&copy; 2026 Therapist Wamwene. All rights reserved.</p>
-    </footer>
-
-    <!-- SCROLL ANIMATION -->
-    <script>
-        const faders = document.querySelectorAll('.fade-in');
-
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show');
-                }
-            });
-        }, { threshold: 0.2 });
-
-        faders.forEach(fader => observer.observe(fader));
-    </script>
+    faders.forEach(fader => observer.observe(fader));
+  </script>
 
 </body>
 </html>

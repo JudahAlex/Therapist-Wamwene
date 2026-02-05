@@ -1,127 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Therapist Wamwene | Counselling Psychologist</title>
 
-  <!-- Tailwind CSS -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
-    rel="stylesheet"
-  />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
-      background-image: url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80");
+      font-family: 'Inter', sans-serif;
+      background-image: url("images/placeholder3.jpg.jpg");
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
+      color: #111;
     }
 
-    /* DARK MODE */
-    .dark body {
-      background-color: #0f172a;
+    /* GENERAL TEXT READABILITY */
+    h1, h2, h3, p, a {
+      text-shadow: 0 1px 3px rgb(255, 255, 255);
     }
 
-    .dark .content-box {
-      background-color: rgba(15, 23, 42, 0.85);
-      color: white;
+    /* NAVBAR */
+    nav {
+      padding: 30px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .dark nav,
-    .dark footer {
-      background-color: rgba(30, 41, 59, 0.9);
+    .brand-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.2rem;
+      line-height: 1;
     }
 
-    .dark a {
-      color: #93c5fd;
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      color: #111;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 120px 60px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding-top: 160px;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      font-size: 1.05rem;
+    }
+
+    .practice-grid div {
+      padding: 15px 0;
+    }
+
+    .cta {
+      text-align: center;
+    }
+
+    .cta a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 36px;
+      background: #111;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      font-size: 0.85rem;
+    }
+
+    /* FADE-IN ANIMATION */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .brand-name {
+        font-size: 3.2rem;
+      }
+
+      .hero h2 {
+        font-size: 2.3rem;
+      }
+
+      section {
+        padding: 100px 30px;
+      }
     }
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col">
+<body>
 
   <!-- NAVIGATION -->
-   <nav class="bg-transparent text-white p-4 sticky top-0 z-50">
-    <div class="container mx-auto flex justify-between items-center">
-        <h1 class="text-lg font-bold">Therapist Wamwene</h1>
-      <ul class="flex space-x-4 items-center">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="service.html">Services</a></li>
-        <li><a href="contact.html">Contact</a></li>
-
-        <button
-          id="themeToggle"
-          class="ml-4 px-3 py-1 rounded bg-white bg-opacity-20 hover:bg-opacity-40 transition"
-        >
-          🌙
-        </button>
-      </ul>
-    </div>
+  <nav class="fade-in">
+    <h1 class="brand-name">Therapist Wamwene</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
   </nav>
 
-  <!-- HERO SECTION -->
-  <section class="py-24 flex justify-center text-center">
-    <div class="content-box bg-white bg-opacity-70 backdrop-blur-md rounded-xl p-10 max-w-3xl">
-      <h2 class="text-4xl font-bold mb-4">Counselling Psychologist</h2>
-      <p class="text-lg">
-        Supporting emotional healing, mental wellness, and personal growth
-        through compassionate, professional therapy.
-      </p>
-    </div>
+  <!-- HERO -->
+  <section class="hero fade-in">
+    <h2>Counselling Psychologist</h2>
+    <p>
+      Supporting emotional healing, mental wellness, and personal growth
+      through compassionate, professional therapy.
+    </p>
   </section>
 
   <!-- AREAS OF PRACTICE -->
-  <section class="py-20 flex justify-center">
-    <div class="content-box bg-white bg-opacity-70 backdrop-blur-md rounded-xl p-10 max-w-5xl w-full">
-      <h3 class="text-3xl font-bold mb-6 text-center">Areas of Practice</h3>
+  <section class="fade-in">
+    <h3 class="section-title">Areas of Practice</h3>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-lg">
-        <div>🧠 Anxiety & Stress Management</div>
-        <div>💔 Relationship & Marriage Counseling</div>
-        <div>🌱 Self-Esteem & Personal Growth</div>
-        <div>🕊️ Trauma & Emotional Healing</div>
-        <div>👨‍👩‍👧 Family Therapy</div>
-        <div>🎯 Mindset & Life Coaching</div>
-      </div>
+    <div class="practice-grid">
+      <div>🧠 Anxiety & Stress Management</div>
+      <div>💔 Relationship & Marriage Counseling</div>
+      <div>🌱 Self-Esteem & Personal Growth</div>
+      <div>🕊️ Trauma & Emotional Healing</div>
+      <div>👨‍👩‍👧 Family Therapy</div>
+      <div>🎯 Mindset & Life Coaching</div>
     </div>
   </section>
 
   <!-- HOW THERAPY HELPS -->
-  <section class="py-20 flex justify-center">
-    <div class="content-box bg-white bg-opacity-70 backdrop-blur-md rounded-xl p-10 max-w-4xl text-center">
-      <h3 class="text-3xl font-bold mb-6">How Therapy Can Help</h3>
-      <p class="text-lg leading-relaxed">
-        Therapy offers a safe and confidential space to explore your thoughts,
-        emotions, and life experiences. Together, we work toward clarity,
-        emotional balance, resilience, and healthier relationships.
-      </p>
-    </div>
+  <section class="fade-in">
+    <h3 class="section-title">How Therapy Can Help</h3>
+    <p style="text-align:center; max-width: 800px; margin: auto; font-size: 1.1rem; line-height: 1.8;">
+      Therapy offers a safe and confidential space to explore your thoughts,
+      emotions, and life experiences. Together, we work toward clarity,
+      emotional balance, resilience, and healthier relationships.
+    </p>
   </section>
 
-  <!-- CALL TO ACTION -->
-  <section class="py-20 text-center">
-    <a
-      href="contact.html"
-      class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-10 py-4 rounded-lg font-semibold transition"
-    >
-      Book a Session
-    </a>
+  <!-- CTA -->
+  <section class="cta fade-in">
+    <a href="contact.html">Book a Session</a>
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-blue-500 bg-opacity-80 backdrop-blur-md text-white text-center py-4">
-    <p>&copy; 2026 Therapist Wamwene. All rights reserved.</p>
+  <footer class="fade-in">
+    &copy; 2026 Therapist Wamwene. All rights reserved.
   </footer>
 
-  <!-- DARK MODE SCRIPT -->
+  <!-- SCROLL FADE-IN SCRIPT -->
   <script>
-    const toggle = document.getElementById("themeToggle");
-    toggle.addEventListener("click", () => {
-      document.documentElement.classList.toggle("dark");
+    const faders = document.querySelectorAll('.fade-in');
+
+    const appearOnScroll = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
     });
   </script>
 

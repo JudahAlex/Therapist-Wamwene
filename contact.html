@@ -2,118 +2,233 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Therapist Wamwene | Contact</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Therapist Wamwene</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- Font Awesome -->
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <!-- Tailwind CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
-      background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80");
+      font-family: 'Inter', sans-serif;
+      background-image: url("images/placeholder3.jpg.jpg");
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
+      color: #1f2933;
+    }
+
+    /* Readability */
+    h1, h2, h3, p, a {
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* NAV */
+    nav {
+      padding: 30px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.6rem;
+      line-height: 1;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1f2933;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 140px 60px;
+      text-align: center;
+    }
+
+    section {
+      margin-bottom: 90px;
+    }
+
+    h2 {
+      font-size: 3rem;
+      margin-bottom: 30px;
+    }
+
+    .intro {
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto 70px;
+      line-height: 1.7;
+    }
+
+    .contact-list {
+      font-size: 1.2rem;
+      line-height: 2.2;
+    }
+
+    .contact-list a {
+      color: #1f2933;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .socials {
+      margin-top: 50px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      font-size: 1.8rem;
+    }
+
+    .socials a {
+      color: #1f2933;
+      transition: transform 0.3s ease;
+    }
+
+    .socials a:hover {
+      transform: translateY(-4px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      font-size: 0.85rem;
+    }
+
+    /* FADE-IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .brand-name {
+        font-size: 3rem;
+      }
+
+      main {
+        padding: 110px 30px;
+      }
     }
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col text-white">
+<body>
 
-  <!-- NAVIGATION -->
-  <nav class="bg-transparent backdrop-blur-md p-4 sticky top-0 z-50">
-    <div class="container mx-auto flex justify-between items-center">
-      <h1 class="text-lg font-bold">Therapist Wamwene</h1>
-      <ul class="flex space-x-6">
-        <li><a href="index.html" class="hover:underline">Home</a></li>
-        <li><a href="about.html" class="hover:underline">About</a></li>
-        <li><a href="service.html" class="hover:underline">Services</a></li>
-        <li><a href="contact.html" class="underline font-semibold">Contact</a></li>
-      </ul>
-    </div>
+  <!-- NAV -->
+  <nav class="fade-in">
+    <h1 class="brand-name">Therapist Wamwene</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="contact.html"><strong>Contact</strong></a></li>
+    </ul>
   </nav>
 
-  <!-- CONTACT SECTION -->
-  <main class="flex-grow flex items-center justify-center px-6 py-20">
+  <main>
 
-    <section
-      class="bg-white bg-opacity-70 backdrop-blur-lg rounded-2xl shadow-xl max-w-3xl w-full p-10 text-center text-black">
+    <section class="fade-in">
+      <h2>Get in Touch</h2>
 
-      <h2 class="text-4xl font-bold text-blue-800 mb-4">
-        Get in Touch
-      </h2>
-
-      <p class="text-lg mb-8 text-gray-700">
+      <p class="intro">
         If you’re ready to begin your healing journey or have questions,
-        I’m here to listen. Reach out using the details below.
+        I’m here to listen. You’re welcome to reach out using the details below.
       </p>
 
-      <!-- CONTACT DETAILS -->
-      <div class="space-y-4 text-lg">
-
+      <div class="contact-list">
         <p>
           📞
-          <a href="tel:+254757924718"
-            class="text-blue-700 hover:text-blue-900 font-medium transition">
-            +254 757 924 718
-          </a>
+          <a href="tel:+254757924718">+254 757 924 718</a>
         </p>
 
         <p>
           ✉️
-          <a href="mailto:therapistwamwene@gmail.com"
-            class="text-blue-700 hover:text-blue-900 font-medium transition">
-            therapistwamwene@gmail.com
-          </a>
+          <a href="mailto:therapistwamwene@gmail.com">therapistwamwene@gmail.com</a>
         </p>
 
         <p>
           💬
-          <a href="https://wa.me/254757924718" target="_blank"
-            class="text-green-700 hover:text-green-900 font-medium transition">
+          <a href="https://wa.me/254757924718" target="_blank">
             WhatsApp: 0757 924 718
           </a>
         </p>
-
       </div>
 
-      <!-- SOCIAL MEDIA -->
-      <div class="flex justify-center space-x-8 mt-10 text-3xl">
-
-        <a href="https://www.instagram.com/therapist_wamwene/" target="_blank"
-          class="text-gray-800 hover:scale-110 transition">
+      <div class="socials fade-in">
+        <a href="https://www.instagram.com/therapist_wamwene/" target="_blank">
           <i class="fab fa-instagram"></i>
         </a>
-
-        <a href="#" target="_blank"
-          class="text-gray-800 hover:scale-110 transition">
+        <a href="#">
           <i class="fab fa-facebook"></i>
         </a>
-
-        <a href="#" target="_blank"
-          class="text-gray-800 hover:scale-110 transition">
+        <a href="#">
           <i class="fab fa-linkedin"></i>
         </a>
-
-        <a href="#" target="_blank"
-          class="text-gray-800 hover:scale-110 transition">
+        <a href="#">
           <i class="fab fa-tiktok"></i>
         </a>
-
       </div>
 
     </section>
+
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-transparent backdrop-blur-md text-white text-center py-4">
-    <p>&copy; 2026 Therapist Wamwene. All rights reserved.</p>
+  <footer class="fade-in">
+    &copy; 2026 Therapist Wamwene. All rights reserved.
   </footer>
+
+  <script>
+    const faders = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    faders.forEach(fader => observer.observe(fader));
+  </script>
 
 </body>
 </html>

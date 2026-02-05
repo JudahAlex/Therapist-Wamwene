@@ -36,3 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 </script>
+const heroImage = document.querySelector('.hero-image img');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  heroImage.style.transform = `translateY(${scrollY * 0.15}px)`;
+});
