@@ -141,10 +141,25 @@
 
     /* RESPONSIVE */
     @media (max-width: 768px) {
-      nav {
-        flex-direction: column;
-        gap: 20px;
-      }
+  nav {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 30px;
+  }
+
+  nav ul {
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+@media (max-width: 768px) {
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+}
 
       .brand-name {
         font-size: 3rem;
