@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Therapist Wamwene | Book Store</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:url("images/placeholder3.jpg.jpg") center/cover fixed;
+      color:#111
+    }
+
+    h1,h2,h3,p,a{text-shadow:0 1px 3px #fff}
+
+    nav{
+      padding:30px 60px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center
+    }
+
+    .brand-name{font-family:'Great Vibes',cursive;font-size:4.2rem}
+
+    nav ul{list-style:none;display:flex;gap:30px}
+    nav a{text-decoration:none;color:#111;font-size:.95rem}
+
+    section{padding:120px 60px;max-width:1100px;margin:auto}
+
+    .hero{
+      text-align:center;
+      background:rgba(255,255,255,.35);
+      backdrop-filter:blur(10px);
+      border-radius:25px;
+      padding:160px 40px 80px;
+      box-shadow:0 20px 50px rgba(0,0,0,.15)
+    }
+
+    .hero h2{font-size:3rem;margin-bottom:25px}
+    .hero p{max-width:750px;margin:auto;line-height:1.8}
+
+    .section-title{text-align:center;font-size:2.5rem;margin-bottom:60px}
+
+    .books-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:40px
+    }
+
+    .book-card{
+      background:rgba(255,255,255,.85);
+      padding:25px;
+      border-radius:18px;
+      text-align:center;
+      box-shadow:0 15px 35px rgba(0,0,0,.15);
+      transition:.4s
+    }
+
+    .book-card:hover{transform:translateY(-12px);box-shadow:0 25px 45px rgba(0,0,0,.25)}
+
+    .book-card img{width:100%;height:340px;object-fit:cover;border-radius:12px;margin-bottom:20px}
+    .price{font-weight:600;margin:12px 0}
+
+    .add-btn{
+      padding:12px 30px;
+      background:#111;
+      color:#fff;
+      border:none;
+      cursor:pointer;
+      font-size:.85rem
+    }
+
+    /* CART ICON */
+    .cart-icon{
+      position:fixed;
+      bottom:30px;
+      right:30px;
+      background:#111;
+      color:#fff;
+      padding:14px 18px;
+      border-radius:50px;
+      cursor:pointer;
+      display:none;
+      z-index:1000
+    }
+
+    /* CART POPUP */
+    .cart-popup{
+      position:fixed;
+      bottom:100px;
+      right:30px;
+      width:300px;
+      background:#fff;
+      border-radius:20px;
+      padding:20px;
+      box-shadow:0 20px 40px rgba(0,0,0,.25);
+      display:none;
+      z-index:1000
+    }
+
+    .cart-item{font-size:.85rem;margin-bottom:8px}
+    .qty-btn{padding:2px 6px;margin:0 4px;cursor:pointer}
+
+    .checkout{
+      margin-top:10px;
+      background:#0a7c2f;
+      color:#fff;
+      padding:10px;
+      text-align:center;
+      cursor:pointer
+    }
+
+    footer{text-align:center;padding:60px 0 40px;font-size:.85rem}
+
+    @media(max-width:768px){
+      nav{flex-direction:column;gap:16px}
+      .brand-name{font-size:3.2rem}
+      section{padding:100px 30px}
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <h1 class="brand-name">Therapist Wamwene</h1>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="service.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="books.html"><strong>Books</strong></a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h2>Books & Resources</h2>
+  <p>Carefully written resources to support emotional healing and growth.</p>
+</section>
+
+<section>
+  <h3 class="section-title">Available Books</h3>
+
+  <div class="books-grid">
+    <div class="book-card">
+      <img src="images/placeholder5.jpg.jpeg">
+      <h3>Damage The Damage</h3>
+      <p class="price">1000</p>
+      <button class="add-btn" onclick="addToCart('Damage The Damage',1000)">Add to Cart</button>
+    </div>
+
+    <div class="book-card">
+      <img src="https://picsum.photos/400/600?2">
+      <h3>Finding Inner Peace</h3>
+      <p class="price">1000</p>
+      <button class="add-btn" onclick="addToCart('Finding Inner Peace',1000)">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Therapist Wamwene</footer>
+
+<div class="cart-icon" onclick="toggleCart()">🛒 Cart</div>
+
+<div class="cart-popup" id="cart"></div>
+
+<script>
+  let cart=[];
+
+  function addToCart(name,price){
+    const item=cart.find(i=>i.name===name);
+    if(item){item.qty++}else{cart.push({name,price,qty:1})}
+    updateCart()
+  }
+
+  function updateCart(){
+    const cartEl=document.getElementById('cart');
+    cartEl.innerHTML='<h4>Your Cart</h4>';
+    let total=0;
+
+    cart.forEach((item,i)=>{
+      total+=item.price*item.qty;
+      cartEl.innerHTML+=`${item.name} <br>
+      <button class='qty-btn' onclick='changeQty(${i},-1)'>-</button>
+      ${item.qty}
+      <button class='qty-btn' onclick='changeQty(${i},1)'>+</button><br><br>`;
+    })
+
+    cartEl.innerHTML+=`<strong>Total: Ksh ${total}</strong>
+      <div class='checkout' onclick='checkout(${total})'>Pay via Pochi La Biashara</div>`;
+
+    document.querySelector('.cart-icon').style.display='block'
+  }
+
+  function changeQty(i,change){
+    cart[i].qty+=change;
+    if(cart[i].qty<=0)cart.splice(i,1);
+    if(cart.length===0){
+      document.querySelector('.cart-icon').style.display='none';
+      document.getElementById('cart').style.display='none'
+    }
+    updateCart()
+  }
+
+  function toggleCart(){
+    const cartEl=document.getElementById('cart');
+    cartEl.style.display=cartEl.style.display==='block'?'none':'block'
+  }
+
+  function checkout(total){
+    let msg='Hello, I would like to pay via Pochi La Biashara.%0A%0ABooks:%0A';
+    cart.forEach(i=>{msg+=`- ${i.name} x${i.qty}%0A`});
+    msg+=`%0ATotal: Ksh ${total}`;
+    window.open(`https://wa.me/254757924718?text=${msg}`,'_blank')
+  }
+</script>
+
+</body>
+</html>
