@@ -12,8 +12,8 @@
 
     body{
       font-family:'Inter',sans-serif;
-      background:url("images/placeholder3.jpg.jpg") center/cover fixed;
-      color:#111
+      background:url("images/placeholder4.jpg.jpeg") center/cover fixed;
+      color:#111;
     }
 
     h1,h2,h3,p,a{text-shadow:0 1px 3px #fff}
@@ -22,29 +22,58 @@
       padding:30px 60px;
       display:flex;
       justify-content:space-between;
-      align-items:center
+      align-items:center;
     }
 
-    .brand-name{font-family:'Great Vibes',cursive;font-size:4.2rem}
+    .brand-name{
+      font-family:'Great Vibes',cursive;
+      font-size:4.2rem;
+      line-height:1;
+    }
 
-    nav ul{list-style:none;display:flex;gap:30px}
-    nav a{text-decoration:none;color:#111;font-size:.95rem}
+    .brand-link{
+      text-decoration:none;
+      color:inherit;
+      font:inherit;
+      display:inline-block;
+    }
 
-    section{padding:120px 60px;max-width:1100px;margin:auto}
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:30px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#111;
+      font-size:.95rem;
+    }
+
+    section{
+      padding:120px 60px;
+      max-width:1100px;
+      margin:auto;
+      background:rgba(255,255,255,0.25); /* glassy panel */
+      backdrop-filter:blur(10px);
+      border-radius:25px;
+      margin-bottom:60px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.15);
+    }
 
     .hero{
       text-align:center;
-      background:rgba(255,255,255,.35);
+      padding:160px 40px 80px;
+      background:rgba(255,255,255,0.35);
       backdrop-filter:blur(10px);
       border-radius:25px;
-      padding:160px 40px 80px;
       box-shadow:0 20px 50px rgba(0,0,0,.15)
     }
 
     .hero h2{font-size:3rem;margin-bottom:25px}
     .hero p{max-width:750px;margin:auto;line-height:1.8}
 
-    .section-title{text-align:center;font-size:2.5rem;margin-bottom:60px}
+    .section-title{text-align:center;font-size:2.5rem;margin-bottom:40px}
 
     .books-grid{
       display:grid;
@@ -118,107 +147,120 @@
     footer{text-align:center;padding:60px 0 40px;font-size:.85rem}
 
     @media(max-width:768px){
-      nav{flex-direction:column;gap:16px}
+      nav{flex-direction:column;gap:16px;padding:20px 30px}
       .brand-name{font-size:3.2rem}
       section{padding:100px 30px}
     }
+
   </style>
 </head>
 
 <body>
 
-<nav>
-  <h1 class="brand-name">Therapist Wamwene</h1>
-  <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="service.html">Services</a></li>
-    <li><a href="contact.html">Contact</a></li>
-    <li><a href="books.html"><strong>Books</strong></a></li>
-  </ul>
-</nav>
+  <!-- NAV -->
+  <nav class="fade-in">
+    <h1 class="brand-name">
+      <a href="index.html" class="brand-link">Therapist Wamwene</a>
+    </h1>
 
-<section class="hero">
-  <h2>Books & Resources</h2>
-  <p>Carefully written resources to support emotional healing and growth.</p>
-</section>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="books.html"><strong>Books</strong></a></li>
+    </ul>
+  </nav>
 
-<section>
-  <h3 class="section-title">Available Books</h3>
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Books & Resources</h2>
+    <p>Carefully written resources to support emotional healing and growth.</p>
+  </section>
 
-  <div class="books-grid">
-    <div class="book-card">
-      <img src="images/placeholder5.jpg.jpeg">
-      <h3>Damage The Damage</h3>
-      <p class="price">1000</p>
-      <button class="add-btn" onclick="addToCart('Damage The Damage',1000)">Add to Cart</button>
+  <!-- BOOKS -->
+  <section>
+    <h3 class="section-title">Available Books</h3>
+
+    <div class="books-grid">
+      <div class="book-card">
+        <img src="images/placeholder5.jpg.jpeg" alt="Damage The Damage">
+        <h3>Damage The Damage</h3>
+        <p class="price">1000</p>
+        <button class="add-btn" onclick="addToCart('Damage The Damage',1000)">Add to Cart</button>
+      </div>
+
+      <div class="book-card">
+        <img src="images/placeholder7.jpg.png" alt="Out of The Nest">
+        <h3>Out of The Nest</h3>
+        <p class="price">800</p>
+        <button class="add-btn" onclick="addToCart('Out of The Nest',800)">Add to Cart</button>
+      </div>
+
+      <div class="book-card">
+        <img src="images/placeholder6.jpg.png" alt="From Near Defeat to Great Victory">
+        <h3>From Near Defeat to Great Victory</h3>
+        <p class="price">500</p>
+        <button class="add-btn" onclick="addToCart('From Near Defeat to Great Victory',500)">Add to Cart</button>
+      </div>
     </div>
+  </section>
 
-    <div class="book-card">
-      <img src="https://picsum.photos/400/600?2">
-      <h3>Finding Inner Peace</h3>
-      <p class="price">1000</p>
-      <button class="add-btn" onclick="addToCart('Finding Inner Peace',1000)">Add to Cart</button>
-    </div>
-  </div>
-</section>
+  <footer>&copy; 2026 Therapist Wamwene</footer>
 
-<footer>&copy; 2026 Therapist Wamwene</footer>
+  <div class="cart-icon" onclick="toggleCart()">🛒 Cart</div>
+  <div class="cart-popup" id="cart"></div>
 
-<div class="cart-icon" onclick="toggleCart()">🛒 Cart</div>
+  <script>
+    let cart=[];
 
-<div class="cart-popup" id="cart"></div>
-
-<script>
-  let cart=[];
-
-  function addToCart(name,price){
-    const item=cart.find(i=>i.name===name);
-    if(item){item.qty++}else{cart.push({name,price,qty:1})}
-    updateCart()
-  }
-
-  function updateCart(){
-    const cartEl=document.getElementById('cart');
-    cartEl.innerHTML='<h4>Your Cart</h4>';
-    let total=0;
-
-    cart.forEach((item,i)=>{
-      total+=item.price*item.qty;
-      cartEl.innerHTML+=`${item.name} <br>
-      <button class='qty-btn' onclick='changeQty(${i},-1)'>-</button>
-      ${item.qty}
-      <button class='qty-btn' onclick='changeQty(${i},1)'>+</button><br><br>`;
-    })
-
-    cartEl.innerHTML+=`<strong>Total: Ksh ${total}</strong>
-      <div class='checkout' onclick='checkout(${total})'>Pay via Pochi La Biashara</div>`;
-
-    document.querySelector('.cart-icon').style.display='block'
-  }
-
-  function changeQty(i,change){
-    cart[i].qty+=change;
-    if(cart[i].qty<=0)cart.splice(i,1);
-    if(cart.length===0){
-      document.querySelector('.cart-icon').style.display='none';
-      document.getElementById('cart').style.display='none'
+    function addToCart(name,price){
+      const item=cart.find(i=>i.name===name);
+      if(item){item.qty++}else{cart.push({name,price,qty:1})}
+      updateCart()
     }
-    updateCart()
-  }
 
-  function toggleCart(){
-    const cartEl=document.getElementById('cart');
-    cartEl.style.display=cartEl.style.display==='block'?'none':'block'
-  }
+    function updateCart(){
+      const cartEl=document.getElementById('cart');
+      cartEl.innerHTML='<h4>Your Cart</h4>';
+      let total=0;
 
-  function checkout(total){
-    let msg='Hello, I would like to pay via Pochi La Biashara.%0A%0ABooks:%0A';
-    cart.forEach(i=>{msg+=`- ${i.name} x${i.qty}%0A`});
-    msg+=`%0ATotal: Ksh ${total}`;
-    window.open(`https://wa.me/254757924718?text=${msg}`,'_blank')
-  }
-</script>
+      cart.forEach((item,i)=>{
+        total+=item.price*item.qty;
+        cartEl.innerHTML+=`${item.name} <br>
+        <button class='qty-btn' onclick='changeQty(${i},-1)'>-</button>
+        ${item.qty}
+        <button class='qty-btn' onclick='changeQty(${i},1)'>+</button><br><br>`;
+      })
+
+      cartEl.innerHTML+=`<strong>Total: Ksh ${total}</strong>
+        <div class='checkout' onclick='checkout(${total})'>Pay via Pochi La Biashara</div>`;
+
+      document.querySelector('.cart-icon').style.display='block'
+    }
+
+    function changeQty(i,change){
+      cart[i].qty+=change;
+      if(cart[i].qty<=0)cart.splice(i,1);
+      if(cart.length===0){
+        document.querySelector('.cart-icon').style.display='none';
+        document.getElementById('cart').style.display='none'
+      }
+      updateCart()
+    }
+
+    function toggleCart(){
+      const cartEl=document.getElementById('cart');
+      cartEl.style.display=cartEl.style.display==='block'?'none':'block'
+    }
+
+    function checkout(total){
+      let msg='Hello, I would like to pay via Pochi La Biashara.%0A%0ABooks:%0A';
+      cart.forEach(i=>{msg+=`- ${i.name} x${i.qty}%0A`});
+      msg+=`%0ATotal: Ksh ${total}`;
+      window.open(`https://wa.me/254757924718?text=${msg}`,'_blank')
+    }
+  </script>
 
 </body>
 </html>

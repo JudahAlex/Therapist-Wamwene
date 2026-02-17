@@ -18,7 +18,7 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background-image: url("images/placeholder3.jpg.jpg");
+      background-image: url("images/placeholder4.jpg.jpeg");
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -172,7 +172,17 @@
       .two-col {
         grid-template-columns: 1fr;
       }
-    }
+        .brand-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-link {
+  text-decoration: none;
+  color: inherit;
+  font: inherit;        
+  display: inline-block;
+}
   </style>
 </head>
 
@@ -180,7 +190,9 @@
 
   <!-- NAV -->
   <nav class="fade-in">
-    <h1 class="brand-name">Therapist Wamwene</h1>
+    <h1 class="brand-name">
+     <a href="index.html" class="brand-link">Therapist Wamwene</a>
+</h1>
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html"><strong>About</strong></a></li>
@@ -193,6 +205,7 @@
   <main>
 
     <section class="fade-in">
+  <div class="glass-panel">
       <h2>About Me</h2>
 
       <div class="two-col">
@@ -214,6 +227,7 @@
     </section>
 
     <section class="fade-in">
+  <div class="glass-panel">
       <h3 class="section-title">What I Do</h3>
       <div class="clean-grid">
         <div>🧠 Individual Counseling</div>
@@ -224,6 +238,7 @@
     </section>
 
     <section class="fade-in">
+  <div class="glass-panel">
       <h3 class="section-title">Areas of Specialization</h3>
       <div class="clean-grid">
         <div>Anxiety & Stress Management</div>
@@ -236,6 +251,7 @@
     </section>
 
     <section class="fade-in">
+  <div class="glass-panel">
       <h3 class="section-title">Professional Approach</h3>
       <p>
         I integrate therapeutic approaches such as Cognitive Behavioral Therapy (CBT),
@@ -245,6 +261,7 @@
     </section>
 
     <section class="fade-in">
+  <div class="glass-panel">
       <h3 class="section-title">Why Work With Me</h3>
       <ul>
         <li>Confidential, safe, and non-judgmental environment</li>
@@ -255,7 +272,7 @@
     </section>
 
     <section class="cta fade-in">
-      <p style="margin-bottom: 20px;">Ready to begin your healing journey?</p>
+      <p style="margin-bottom: 20px;">Ready to take the first step?</p>
       <a href="contact.html">Book a Session</a>
     </section>
 
